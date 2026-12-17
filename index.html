@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Store analytics | EP.</title>
+    <link rel="icon" type="image/png" href="logo%20black.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="brand" src="logo%20black.png" alt="EP." width="150" height="150" />
+        <h1>Store overview</h1>
+        <p id="dates"></p>
+        <nav aria-label="Workspace">
+        <a href="#overview">Overview</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#orders">Orders</a>
+        <a href="#customers">Customers</a>
+      </nav>
+        <div class="row">
+          <button id="theme"></button>
+          <label data-icon="calendar">
+            <select id="range" aria-label="Reporting period">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </label>
+          <button id="export" data-icon="download">Export CSV</button>
+        </div>
+      </header>
+      <section id="metrics" aria-label="Performance"></section>
+      <div id="charts">
+        <section>
+          <div class="row between">
+            <h2 id="trendTitle">Revenue</h2>
+            <div class="tabs">
+              <button id="line" data-icon="line" aria-label="Line chart"></button>
+              <button id="bars" data-icon="chart" aria-label="Bar chart"></button>
+            </div>
+          </div>
+          <div class="key"><span>Current period</span><span>Previous period</span></div>
+          <div
+            id="plot"
+            tabindex="0"
+            role="group"
+            aria-label="Daily comparison. Use arrow keys for values."
+          ></div>
+        </section>
+        <section class="sources">
+          <h2>Traffic sources</h2>
+          <div id="ring"></div>
+          <div id="legend"></div>
+        </section>
+      </div>
+      <section id="records">
+        <div class="row between">
+          <h2>Recent orders</h2>
+          <a href="#orders" id="all">View all →</a>
+          <input type="search" placeholder="Search…" aria-label="Search records" hidden />
+        </div>
+        <div class="scroll"><table></table></div>
+        <div class="row between" id="pages" hidden>
+          <span></span>
+          <div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>
+        </div>
+      </section>
+      <footer>EP. &nbsp; / &nbsp; Simulated business data</footer>
+    </main>
+  </body>
+</html>
